@@ -112,7 +112,7 @@ abstract class GenerateLaunchScreenTask : DefaultTask() {
     @TaskAction
     fun generate() {
         if (!backgroundColor.isPresent) {
-            throw GradleException("KmpSplash: 'backgroundColor' is mandatory in splashScreen { ... } block.")
+            throw GradleException("KmpSplash: 'backgroundColor' is mandatory in kmpSplash { ... } block.")
         }
         if (!logoFilePath.isPresent && !logoNightFilePath.isPresent) {
             // Optional but good to know
@@ -313,7 +313,7 @@ $lightColorJson$darkColorJson
     private fun generateAppIconAsset(hexColor: String) {
         val logoFile = logoSourceFile.orNull?.asFile
             ?: throw GradleException(
-                "KmpSplash: 'generateAppIcon' is enabled but no 'logo' is set in splashScreen { ... }. " +
+                "KmpSplash: 'generateAppIcon' is enabled but no 'logo' is set in kmpSplash { ... }. " +
                 "An app icon requires a logo to derive its foreground from."
             )
 

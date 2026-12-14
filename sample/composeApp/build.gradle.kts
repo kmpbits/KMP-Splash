@@ -44,7 +44,7 @@ kotlin {
     }
 }
 
-splashScreen {
+kmpSplash {
     backgroundColor = SplashColor.white
     backgroundColorNight = SplashColor.hex("#1A1A2E")
     iosProjectPath = "sample/iosApp/iosApp"

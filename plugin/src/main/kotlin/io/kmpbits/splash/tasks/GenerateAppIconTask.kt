@@ -56,7 +56,7 @@ abstract class GenerateAppIconTask : DefaultTask() {
 
         val logoFile = logoSourceFile.orNull?.asFile
             ?: throw org.gradle.api.GradleException(
-                "KmpSplash: 'generateAppIcon' is enabled but no 'logo' is set in splashScreen { ... }. " +
+                "KmpSplash: 'generateAppIcon' is enabled but no 'logo' is set in kmpSplash { ... }. " +
                 "An app icon requires a logo to derive its foreground from."
             )
 
@@ -77,7 +77,7 @@ abstract class GenerateAppIconTask : DefaultTask() {
         if (!backgroundColor.isPresent) {
             throw org.gradle.api.GradleException(
                 "KmpSplash: 'generateAppIcon' is enabled but no 'backgroundColor' is set in " +
-                "splashScreen { ... }. An app icon requires a background color for its legacy " +
+                "kmpSplash { ... }. An app icon requires a background color for its legacy " +
                 "and adaptive-icon variants."
             )
         }

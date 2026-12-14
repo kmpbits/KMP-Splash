@@ -1,7 +1,7 @@
 package io.kmpbits.splash
 
 /**
- * How the plugin treats [splashScreen.logo][KmpSplashExtension.logo] when rasterizing it for the
+ * How the plugin treats [kmpSplash.logo][KmpSplashExtension.logo] when rasterizing it for the
  * Android splash icon and the generated app icons (Android adaptive/legacy and iOS).
  */
 enum class LogoFit {

@@ -9,7 +9,7 @@ import java.io.Serializable
  *
  * Create via [resource] or [path]:
  * ```kotlin
- * splashScreen {
+ * kmpSplash {
  *     logo = SplashLogo.resource("logo.png")
  *     logoDark = SplashLogo.resource("logo_dark.png")
  * }

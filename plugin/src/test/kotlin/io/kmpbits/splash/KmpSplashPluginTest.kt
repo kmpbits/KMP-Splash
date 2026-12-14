@@ -13,12 +13,42 @@ import kotlin.test.assertTrue
 
 class KmpSplashPluginTest {
     @Test
-    fun `plugin registers splashScreen extension`() {
+    fun `plugin registers kmpSplash extension`() {
         val project = ProjectBuilder.builder().build()
         project.plugins.apply("org.jetbrains.kotlin.multiplatform")
         project.plugins.apply("io.github.kmpbits.splash")
 
-        assertNotNull(project.extensions.findByName("splashScreen"))
+        assertNotNull(project.extensions.findByName("kmpSplash"))
+    }
+
+    private fun legacyExtension(project: Project) =
+        project.extensions.getByName("splashScreen") as KmpSplashExtension
+
+    @Test
+    fun `deprecated splashScreen block still configures the tasks`() {
+        val project = ProjectBuilder.builder().build()
+        project.plugins.apply("org.jetbrains.kotlin.multiplatform")
+        project.plugins.apply("io.github.kmpbits.splash")
+
+        val legacy = legacyExtension(project)
+        legacy.uiFramework.set(UiFramework.Native)
+        legacy.generateAppIcon.set(true)
+
+        val task = project.generateLaunchScreenTask()
+        assertEquals(UiFramework.Native, task.uiFramework.get())
+        assertEquals(true, task.generateAppIcon.get())
+    }
+
+    @Test
+    fun `kmpSplash wins over the deprecated splashScreen block`() {
+        val project = ProjectBuilder.builder().build()
+        project.plugins.apply("org.jetbrains.kotlin.multiplatform")
+        project.plugins.apply("io.github.kmpbits.splash")
+
+        legacyExtension(project).resourcePackage.set("com.example.old")
+        project.extensions.getByType(KmpSplashExtension::class.java).resourcePackage.set("com.example.new")
+
+        assertEquals("com.example.new", project.generateLaunchScreenTask().resourcePackage.get())
     }
 
     @Test
