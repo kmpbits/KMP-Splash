@@ -56,7 +56,7 @@ android {
 }
 
 mavenPublishing {
-    publishToMavenCentral(com.vanniktech.maven.publish.SonatypeHost.CENTRAL_PORTAL)
+    publishToMavenCentral(com.vanniktech.maven.publish.SonatypeHost.CENTRAL_PORTAL, automaticRelease = true)
     if (project.hasProperty("signingInMemoryKey")) signAllPublications()
     coordinates("io.github.kmpbits", "splash-runtime", kmpSplashVersion)
 
