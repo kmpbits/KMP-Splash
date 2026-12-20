@@ -5,9 +5,9 @@ import java.io.Serializable
 /**
  * Defines the exit animation for the splash screen.
  *
- * Used in the `splashScreen { }` Gradle DSL block:
+ * Used in the `kmpSplash { }` Gradle DSL block:
  * ```kotlin
- * splashScreen {
+ * kmpSplash {
  *     exitAnimation = ExitAnimation.FadeOut(300)
  * }
  * ```

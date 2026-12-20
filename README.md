@@ -78,12 +78,14 @@ kmpSplash = { id = "io.github.kmpbits.splash", version.ref = "kmpSplash" }
 
 In your Compose App module `build.gradle.kts`:
 
+> Up to 1.8.0 the block was called `splashScreen { }`. That name still works but is deprecated and will be removed in 2.0.
+
 ```kotlin
 plugins {
     alias(libs.plugins.kmpSplash)
 }
 
-splashScreen {
+kmpSplash {
     backgroundColor = SplashColor.hex("#FFFFFF")       // Light mode background
     backgroundColorNight = SplashColor.hex("#1A1A2E")  // Optional: dark mode background
     logo = SplashLogo.resource("splash_logo.png")      // File in composeResources/drawable/ (512x512 px recommended)
@@ -104,7 +106,7 @@ Newer KMP project templates separate the Android entry point into a dedicated `a
 
 ```kotlin
 // composeApp/build.gradle.kts
-splashScreen {
+kmpSplash {
     backgroundColor = SplashColor.white
     androidAppPath = "androidApp"   // Path to the androidApp module, relative to the root project
 }
@@ -140,7 +142,7 @@ SplashLogo.path("src/commonMain/composeResources/drawable/logo.png")  // Custom 
 By default, the plugin reads the Compose resource package from `compose { resources { packageOfResClass = ... } }` if you've set it, or replicates Compose's own default naming if you haven't. If auto-detection doesn't find the right value for your project (e.g. an unusual module setup), override it explicitly:
 
 ```kotlin
-splashScreen {
+kmpSplash {
     resourcePackage = "com.example.myapp.generated.resources"
 }
 ```
@@ -150,7 +152,7 @@ splashScreen {
 Set `generateAppIcon = true` to also generate the app icon on both platforms from your existing `logo` and `backgroundColor`, with no separate icon assets required:
 
 ```kotlin
-splashScreen {
+kmpSplash {
     backgroundColor = SplashColor.white
     logo = SplashLogo.resource("logo.png")
     generateAppIcon = true
@@ -169,7 +171,7 @@ It's off by default. Changing your app's launcher icon is a visible, home-screen
 By default the plugin trims your logo's transparent border and scales it into each target's safe zone (0.60 adaptive icon, 0.72 legacy/iOS icon, 0.66 Android splash icon), so any padding baked into your image is replaced by the plugin's own. This applies to the Android splash icon and to `generateAppIcon` output. Two options let you take control:
 
 ```kotlin
-splashScreen {
+kmpSplash {
     logo = SplashLogo.resource("logo_padded.png")
     logoFit = LogoFit.AsIs   // Use the image exactly as drawn, padding included (default: LogoFit.Trim)
     logoScale = 0.5          // Optional: fraction (0.0 to 1.0) of the canvas the logo fills
@@ -308,7 +310,7 @@ class MainActivity : AppCompatActivity() {
 > // res/values/themes.xml
 > // <style name="Theme.MyApp" parent="Theme.AppCompat.DayNight.NoActionBar" />
 >
-> splashScreen {
+> kmpSplash {
 >     androidPostSplashTheme = "@style/Theme.MyApp"
 > }
 > ```
@@ -339,7 +341,7 @@ fun MainViewController() = ComposeUIViewController {
 If your KMP app uses **SwiftUI** for the iOS UI instead of Compose Multiplatform, set `uiFramework`:
 
 ```kotlin
-splashScreen {
+kmpSplash {
     backgroundColor = SplashColor.hex("#FFFFFF")
     logo = SplashLogo.resource("splash_logo.png")
     exitAnimation = ExitAnimation.FadeOut(300)

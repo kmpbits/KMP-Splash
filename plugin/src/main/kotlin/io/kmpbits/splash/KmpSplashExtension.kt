@@ -9,7 +9,7 @@ import org.gradle.api.tasks.Optional
  *
  * Example usage:
  * ```kotlin
- * splashScreen {
+ * kmpSplash {
  *     backgroundColor = SplashColor.hex("#FFFFFF")
  *     backgroundColorNight = SplashColor.rgb(26, 26, 46)
  *     logo = SplashLogo.resource("logo.png")
@@ -85,7 +85,7 @@ abstract class KmpSplashExtension {
      *
      * Example:
      * ```kotlin
-     * splashScreen {
+     * kmpSplash {
      *     backgroundColor = SplashColor.white
      *     androidAppPath = "androidApp"
      * }
@@ -105,7 +105,7 @@ abstract class KmpSplashExtension {
      *
      * Example:
      * ```kotlin
-     * splashScreen {
+     * kmpSplash {
      *     resourcePackage = "com.example.myapp.generated.resources"
      * }
      * ```
@@ -123,7 +123,7 @@ abstract class KmpSplashExtension {
      *
      * Example:
      * ```kotlin
-     * splashScreen {
+     * kmpSplash {
      *     logo = SplashLogo.resource("logo_padded.png")
      *     logoFit = LogoFit.AsIs
      * }
@@ -140,7 +140,7 @@ abstract class KmpSplashExtension {
      *
      * Example:
      * ```kotlin
-     * splashScreen {
+     * kmpSplash {
      *     logoScale = 0.5
      * }
      * ```
@@ -161,7 +161,7 @@ abstract class KmpSplashExtension {
      *
      * Example:
      * ```kotlin
-     * splashScreen {
+     * kmpSplash {
      *     backgroundColor = SplashColor.white
      *     logo = SplashLogo.resource("logo.png")
      *     generateAppIcon = true
@@ -186,7 +186,7 @@ abstract class KmpSplashExtension {
      *
      * Example:
      * ```kotlin
-     * splashScreen {
+     * kmpSplash {
      *     androidPostSplashTheme = "@style/Theme.MyApp"
      * }
      * ```
@@ -204,7 +204,7 @@ abstract class KmpSplashExtension {
      *
      * Example:
      * ```kotlin
-     * splashScreen {
+     * kmpSplash {
      *     uiFramework = UiFramework.Native
      * }
      * ```
@@ -213,3 +213,37 @@ abstract class KmpSplashExtension {
     @get:Optional
     abstract val uiFramework: Property<UiFramework>
 }
+
+/** Makes every unset property fall back to [legacy] (the old `splashScreen` block), then to the default. */
+internal fun KmpSplashExtension.inheritFrom(legacy: KmpSplashExtension) {
+    backgroundColor.convention(legacy.backgroundColor)
+    backgroundColorNight.convention(legacy.backgroundColorNight)
+    logo.convention(legacy.logo)
+    logoDark.convention(legacy.logoDark)
+    exitAnimation.convention(legacy.exitAnimation)
+    iosProjectPath.convention(legacy.iosProjectPath.orElse("iosApp/iosApp"))
+    androidAppPath.convention(legacy.androidAppPath)
+    resourcePackage.convention(legacy.resourcePackage)
+    logoFit.convention(legacy.logoFit.orElse(LogoFit.Trim))
+    logoScale.convention(legacy.logoScale)
+    generateAppIcon.convention(legacy.generateAppIcon.orElse(false))
+    androidPostSplashTheme.convention(legacy.androidPostSplashTheme)
+    uiFramework.convention(legacy.uiFramework.orElse(UiFramework.Compose))
+}
+
+internal fun KmpSplashExtension.isConfigured(): Boolean =
+    listOf(
+        backgroundColor,
+        backgroundColorNight,
+        logo,
+        logoDark,
+        exitAnimation,
+        iosProjectPath,
+        androidAppPath,
+        resourcePackage,
+        logoFit,
+        logoScale,
+        generateAppIcon,
+        androidPostSplashTheme,
+        uiFramework,
+    ).any { it.isPresent }

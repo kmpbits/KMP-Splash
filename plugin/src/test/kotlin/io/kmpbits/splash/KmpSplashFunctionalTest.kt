@@ -52,7 +52,7 @@ class KmpSplashFunctionalTest {
                 jvm()
             }
 
-            splashScreen {
+            kmpSplash {
                 backgroundColor = io.kmpbits.splash.SplashColor.hex("#FFFFFF")
                 iosProjectPath = "iosApp"
             }
@@ -83,7 +83,7 @@ class KmpSplashFunctionalTest {
                 jvm()
             }
 
-            splashScreen {
+            kmpSplash {
                 backgroundColor = io.kmpbits.splash.SplashColor.hex("#FFFFFF")
                 iosProjectPath = "iosApp"
                 exitAnimation = io.kmpbits.splash.ExitAnimation.FadeOut(300)
@@ -117,7 +117,7 @@ class KmpSplashFunctionalTest {
                 jvm()
             }
 
-            splashScreen {
+            kmpSplash {
                 backgroundColor = io.kmpbits.splash.SplashColor.hex("#FFFFFF")
                 iosProjectPath = "iosApp"
             }
@@ -177,7 +177,7 @@ class KmpSplashFunctionalTest {
 
             kotlin { jvm() }
 
-            splashScreen {
+            kmpSplash {
                 backgroundColor = io.kmpbits.splash.SplashColor.hex("#FFFFFF")
                 iosProjectPath = "iosApp"
                 uiFramework = io.kmpbits.splash.UiFramework.Native
@@ -203,5 +203,33 @@ class KmpSplashFunctionalTest {
         assertTrue(
             File(projectDir, "iosApp.xcodeproj/project.pbxproj").readText().contains("KmpSplashView.swift in Sources")
         )
+    }
+
+    @Test
+    fun `deprecated splashScreen block works and logs a warning`() {
+        val iosAppDir = setupIosProject()
+
+        buildFile.writeText("""
+            plugins {
+                kotlin("multiplatform") version "2.1.0"
+                id("io.github.kmpbits.splash")
+            }
+
+            kotlin { jvm() }
+
+            splashScreen {
+                backgroundColor = io.kmpbits.splash.SplashColor.hex("#FFFFFF")
+                iosProjectPath = "iosApp"
+            }
+        """.trimIndent())
+
+        val result = GradleRunner.create()
+            .withProjectDir(projectDir)
+            .withArguments("generateLaunchScreen", "--stacktrace")
+            .withPluginClasspath()
+            .build()
+
+        assertTrue(result.output.contains("'splashScreen { }' is deprecated"))
+        assertTrue(File(iosAppDir, "Assets.xcassets/SplashBackground.colorset").exists())
     }
 }

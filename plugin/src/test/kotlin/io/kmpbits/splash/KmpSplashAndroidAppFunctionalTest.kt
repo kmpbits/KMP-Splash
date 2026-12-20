@@ -78,7 +78,7 @@ class KmpSplashAndroidAppFunctionalTest {
                 jvm()
             }
 
-            splashScreen {
+            kmpSplash {
                 backgroundColor = io.kmpbits.splash.SplashColor.hex("#FFFFFF")
                 androidAppPath = "androidApp"
             }

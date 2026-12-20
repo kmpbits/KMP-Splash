@@ -8,7 +8,7 @@ import java.io.Serializable
  *
  * Create via [hex], [rgb], or use a named constant:
  * ```kotlin
- * splashScreen {
+ * kmpSplash {
  *     backgroundColor = SplashColor.hex("#FFFFFF")
  *     backgroundColorNight = SplashColor.rgb(26, 26, 46)
  * }

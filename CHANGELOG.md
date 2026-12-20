@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.9.0
+
+### Changed
+- **The Gradle DSL block is now `kmpSplash { }`**, matching the plugin id and artifact names and avoiding confusion with AndroidX's `SplashScreen` API. Rename `splashScreen { }` to `kmpSplash { }`; nothing else changes.
+
+### Deprecated
+- `splashScreen { }` still works but logs a warning, and will be removed in 2.0. If both blocks set a property, `kmpSplash { }` wins.
+
 ## 1.8.0
 
 ### Added

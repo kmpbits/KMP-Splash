@@ -1,6 +1,8 @@
 plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.android.application)
+    alias(libs.plugins.compose.multiplatform)
+    alias(libs.plugins.compose.compiler)
 }
 
 // Gradle evaluates subprojects in path-alphabetical order by default, which would configure
@@ -30,4 +32,8 @@ dependencies {
     implementation(project(":runtime"))
     implementation(project(":sample:shared"))
     implementation(libs.androidx.appcompat)
+    // The plugin compiles its generated SplashInit.kt into this module (androidAppPath),
+    // so it needs Compose even though MainActivity itself doesn't use it.
+    implementation(compose.runtime)
+    implementation(compose.ui)
 }

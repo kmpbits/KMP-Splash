@@ -82,7 +82,7 @@ abstract class GenerateAndroidSplashTask : DefaultTask() {
     @TaskAction
     fun generate() {
         if (!backgroundColor.isPresent) {
-            throw org.gradle.api.GradleException("KmpSplash: 'backgroundColor' is mandatory in splashScreen { ... } block.")
+            throw org.gradle.api.GradleException("KmpSplash: 'backgroundColor' is mandatory in kmpSplash { ... } block.")
         }
 
         val resDir = resOutputDir.asFile.get()

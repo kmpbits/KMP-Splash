@@ -30,12 +30,18 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 class KmpSplashPlugin : Plugin<Project> {
 
     override fun apply(project: Project) {
-        val ext = project.extensions.create("splashScreen", KmpSplashExtension::class.java)
-        ext.iosProjectPath.convention("iosApp/iosApp")
-        ext.generateAppIcon.convention(false)
-        ext.logoFit.convention(LogoFit.Trim)
-        ext.uiFramework.convention(UiFramework.Compose)
+        val ext = project.extensions.create("kmpSplash", KmpSplashExtension::class.java)
+        // Kept so existing builds don't break. It has no defaults of its own, so a present value
+        // means the consumer set it. To be removed in 2.0.
+        val legacy = project.extensions.create("splashScreen", KmpSplashExtension::class.java)
+        ext.inheritFrom(legacy)
         project.afterEvaluate {
+            if (legacy.isConfigured()) {
+                project.logger.warn(
+                    "KmpSplash: 'splashScreen { }' is deprecated and will be removed in 2.0. " +
+                    "Rename the block to 'kmpSplash { }' in ${project.path}."
+                )
+            }
             ext.logoScale.orNull?.let { scale ->
                 if (scale <= 0.0 || scale > 1.0) {
                     throw GradleException(
@@ -55,7 +61,7 @@ class KmpSplashPlugin : Plugin<Project> {
                     "It needs 'androidAppPath' to know which module actually has Compose on its " +
                     "classpath, since the module applying this plugin often doesn't (e.g. a " +
                     "shared/business-logic-only module when iOS is native SwiftUI). Set " +
-                    "splashScreen { androidAppPath = \"<your Compose Android module>\" }."
+                    "kmpSplash { androidAppPath = \"<your Compose Android module>\" }."
                 )
             }
         }
@@ -154,7 +160,7 @@ class KmpSplashPlugin : Plugin<Project> {
 
     /**
      * Resolves the Compose Multiplatform resource package, in priority order:
-     * 1. `splashScreen { resourcePackage = "..." }`, if set.
+     * 1. `kmpSplash { resourcePackage = "..." }`, if set.
      * 2. The real `compose { resources { packageOfResClass = "..." } }` value, if the Compose
      *    Resources extension is present and that value is non-empty.
      * 3. Compose's own default formula (`{group}.{module name}.generated.resources`), if the
